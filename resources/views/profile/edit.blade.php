@@ -99,7 +99,7 @@
                         </div>
                     </div>
                     @error('avatar')<p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>@enderror
-                    <p class="mt-2 text-xs text-zinc-600">JPG, PNG or GIF — max 2 MB. Leave empty to keep your current photo.</p>
+                    <p class="mt-2 text-xs text-zinc-600">JPG, PNG or GIF, max 2 MB. Leave empty to keep your current photo.</p>
                 </div>
 
                 <div class="border-t border-zinc-800 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -126,7 +126,7 @@
                         <label for="department" class="block text-sm font-medium text-zinc-400 mb-1.5">Department</label>
                         <select id="department" name="department"
                                 class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition">
-                            <option value="">— None —</option>
+                            <option value="">None</option>
                             @foreach (['Engineering', 'Product', 'Design', 'QA', 'Marketing', 'Sales', 'Operations', 'HR', 'Finance'] as $dept)
                                 <option value="{{ $dept }}" {{ old('department', $user->department) === $dept ? 'selected' : '' }}>
                                     {{ $dept }}
@@ -150,7 +150,7 @@
                     <div>
                         <label for="avatar_color" class="block text-sm font-medium text-zinc-400 mb-1.5">
                             Avatar color
-                            <span class="font-normal text-zinc-600 ml-1">— shown when no photo is set</span>
+                            <span class="font-normal text-zinc-600 ml-1">(shown when no photo is set)</span>
                         </label>
                         <div class="flex items-center gap-3">
                             <input id="avatar_color" name="avatar_color" type="color"

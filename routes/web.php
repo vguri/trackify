@@ -37,7 +37,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('projects.issues', IssueController::class)->except(['index']);
 
-    // AJAX routes — scoped under a project/issue pair
+    // AJAX routes scoped under a project/issue pair
     Route::prefix('projects/{project}/issues/{issue}')
         ->name('projects.issues.')
         ->group(function () {

@@ -8,7 +8,7 @@ class TagFactory extends Factory
 {
     private static array $colors = [
         '#10b981', '#3b82f6', '#f59e0b', '#ef4444',
-        '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16',
+        '#f97316', '#ec4899', '#06b6d4', '#84cc16',
     ];
 
     public function definition(): array

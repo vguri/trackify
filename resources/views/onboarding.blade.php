@@ -25,7 +25,7 @@
             <label for="department" class="block text-sm font-medium text-zinc-400 mb-1.5">Department</label>
             <select id="department" name="department"
                     class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition">
-                <option value="">— Select department —</option>
+                <option value="">Select a department</option>
                 @foreach (['Engineering', 'Product', 'Design', 'QA', 'Marketing', 'Sales', 'Operations', 'HR', 'Finance'] as $dept)
                     <option value="{{ $dept }}" {{ old('department') === $dept ? 'selected' : '' }}>{{ $dept }}</option>
                 @endforeach

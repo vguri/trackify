@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Trackify — Project Issue Tracker</title>
+    <title>Trackify | Project Issue Tracker</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
@@ -34,7 +34,7 @@
                 <span class="text-emerald-400">Ship faster.</span>
             </h1>
             <p class="text-lg text-zinc-400 max-w-xl mx-auto mb-10 leading-relaxed">
-                Trackify keeps your team focused. Manage projects, report bugs, assign issues, and ship — all from one clean interface.
+                Trackify keeps your team focused. Manage projects, report bugs, assign issues, and ship. All from one clean interface.
             </p>
             <div class="flex items-center justify-center gap-4">
                 <a href="{{ route('register') }}" class="px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors">

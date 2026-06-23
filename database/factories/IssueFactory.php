@@ -60,7 +60,7 @@ class IssueFactory extends Factory
         'Searching for a term that appears in both the title and the body of a record returns the same item twice. The join in the search query is not deduplicating results.',
         'After clicking "Mark all as read", the red badge on the nav icon still shows the old count until a hard refresh. The store state updates but the component does not re-render.',
         'On screens narrower than 375px the hamburger menu opens but the dropdown overlaps the main content and cannot be dismissed. Needs a proper z-index fix and a click-outside handler.',
-        'If you fill out the create form, pick a due date, submit with a missing required field, fix the error, and re-submit — the date field is empty. Old value is not preserved via `old()`.',
+        'If you fill out the create form, pick a due date, submit with a missing required field, fix the error, and re-submit, the date field is empty. Old value is not preserved via `old()`.',
         'Authenticated users can bypass the rate limit by passing a valid Bearer token. The middleware applies limits per IP only, not per user. Needs to key by user ID when authenticated.',
         'The theme preference is saved to localStorage but is not read back on initial page load, causing a flash of the light theme before Alpine picks up the stored value.',
         'Selecting 10+ items and clicking "Delete selected" shows a success toast but the records remain. The backend receives an empty array. The selected IDs are not being serialised correctly.',

@@ -1,17 +1,17 @@
-# Trackify — Mini Issue Tracker
+# Trackify: Mini Issue Tracker
 
-A clean, team-focused issue tracker built with Laravel 13. Manage projects, report bugs, tag issues, assign teammates, and leave comments — all from one interface.
+A clean, team-focused issue tracker built with Laravel 13. Manage projects, report bugs, tag issues, assign teammates, and leave comments, all from one interface.
 
 ---
 
 ## What's inside
 
-- **Projects** — Create and manage projects with start dates, deadlines, and descriptions. Project owners can edit and delete their own projects (everyone else gets read-only access).
-- **Issues** — Each project has its own issue list. Issues have a status (open, in progress, closed), a priority (low, medium, high), and an optional due date. The list supports filtering by status, priority, and tag, plus a live search with debounce.
-- **Tags** — Create reusable tags with custom colours. Attach or detach tags from any issue in real time — no page reload needed.
-- **Comments** — Leave comments on issues under your name. Comments load via AJAX and paginate automatically. New comments appear at the top of the list instantly when posted.
-- **User assignment** — Assign one or more team members to any issue. The assignee panel updates via AJAX the same way tags do.
-- **Authorization** — Only the user who created a project can edit or delete it. Everyone can view everything.
+- **Projects**: Create and manage projects with start dates, deadlines, and descriptions. Project owners can edit and delete their own projects (everyone else gets read-only access).
+- **Issues**: Each project has its own issue list. Issues have a status (open, in progress, closed), a priority (low, medium, high), and an optional due date. The list supports filtering by status, priority, and tag, plus a live search with debounce.
+- **Tags**: Create reusable tags with custom colors. Attach or detach tags from any issue in real time, no page reload needed.
+- **Comments**: Leave comments on issues under your name. Comments load via AJAX and paginate automatically. New comments appear at the top of the list instantly when posted.
+- **User assignment**: Assign one or more team members to any issue. The assignee panel updates via AJAX the same way tags do.
+- **Authorization**: Only the user who created a project can edit or delete it. Everyone can view everything.
 
 ---
 
@@ -149,29 +149,29 @@ app/
     └── ProjectPolicy.php
 
 database/
-├── migrations/     — one file per table, plus a dedicated migration adding start_date and deadline to projects
-├── factories/      — realistic fake data for all models
-└── seeders/        — seeds 5 projects, 34 issues, 8 tags, 112 comments, 5 users
+├── migrations/     one file per table, plus a dedicated migration adding start_date and deadline to projects
+├── factories/      realistic fake data for all models
+└── seeders/        seeds 5 projects, 34 issues, 8 tags, 112 comments, 5 users
 
 resources/views/
-├── layouts/        — app and guest layouts
-├── projects/       — index, create, edit, show
-├── issues/         — create, edit, show (with AJAX)
-├── tags/           — index with inline create form
-└── partials/       — status and priority badge components
+├── layouts/        app and guest layouts
+├── projects/       index, create, edit, show
+├── issues/         create, edit, show (with AJAX)
+├── tags/           index with inline create form
+└── partials/       status and priority badge components
 ```
 
 ---
 
 ## How the AJAX works
 
-**Tags** — The issue detail page has a "Manage tags" button that opens a modal with checkboxes for every tag. When you save, a `PUT` request goes to `/projects/{project}/issues/{issue}/tags` with the selected tag IDs. The tag display updates immediately without a reload.
+**Tags**: The issue detail page has a "Manage tags" button that opens a modal with checkboxes for every tag. When you save, a `PUT` request goes to `/projects/{project}/issues/{issue}/tags` with the selected tag IDs. The tag display updates immediately without a reload.
 
-**Assignees** — Same pattern. "Manage" opens a modal of all users. A `PUT` to `.../assignees` syncs the pivot table and refreshes the sidebar list.
+**Assignees**: Same pattern. "Manage" opens a modal of all users. A `PUT` to `.../assignees` syncs the pivot table and refreshes the sidebar list.
 
-**Comments** — When the issue page loads, comments are fetched from `.../comments` and rendered client-side. Pagination is handled by a `next_page` cursor returned by the API. Posting a new comment sends a `POST` request, validates server-side, and prepends the result to the list on success. Validation errors appear inline — no alert boxes.
+**Comments**: When the issue page loads, comments are fetched from `.../comments` and rendered client-side. Pagination is handled by a `next_page` cursor returned by the API. Posting a new comment sends a `POST` request, validates server-side, and prepends the result to the list on success. Validation errors appear inline, no alert boxes.
 
-**Search** — The search field on the project page has a 400ms debounce. After you stop typing, the filter form submits automatically.
+**Search**: The search field on the project page has a 400ms debounce. After you stop typing, the filter form submits automatically.
 
 ---
 
@@ -187,6 +187,6 @@ php artisan migrate:fresh --seed
 
 ## Notes
 
-- `QUEUE_CONNECTION` is set to `sync` — no queue worker needed.
-- Sessions and cache use the file driver — no Redis required.
+- `QUEUE_CONNECTION` is set to `sync`, no queue worker needed.
+- Sessions and cache use the file driver, no Redis required.
 - All N+1 queries are avoided with eager loading (`with(['tags', 'assignees', 'comments'])`).

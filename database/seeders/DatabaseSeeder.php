@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         $extras = [
             ['name' => 'Clara Owen',  'email' => 'clara@trackify.test', 'department' => 'Design',      'job_title' => 'UI/UX Designer',       'avatar_color' => '#ec4899'],
             ['name' => 'David Kim',   'email' => 'david@trackify.test', 'department' => 'Engineering', 'job_title' => 'Frontend Developer',   'avatar_color' => '#f59e0b'],
-            ['name' => 'Eva Rossi',   'email' => 'eva@trackify.test',   'department' => 'QA',          'job_title' => 'QA Engineer',          'avatar_color' => '#8b5cf6'],
+            ['name' => 'Eva Rossi',   'email' => 'eva@trackify.test',   'department' => 'QA',          'job_title' => 'QA Engineer',          'avatar_color' => '#06b6d4'],
         ];
 
         $extraUsers = collect($extras)->map(fn ($d) => User::create(array_merge($d, ['password' => Hash::make('password')])));

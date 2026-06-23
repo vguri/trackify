@@ -13,7 +13,7 @@ return new class extends Migration
             $table->timestamp('closed_at')->nullable()->after('due_date');
         });
 
-        // Backfill existing closed issues — use updated_at as a reasonable stand-in.
+        // Backfill existing closed issues using updated_at as a reasonable stand-in.
         DB::table('issues')
             ->where('status', 'closed')
             ->whereNull('closed_at')
