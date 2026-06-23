@@ -223,7 +223,7 @@
     const _IID       = {{ $issue->id }};
     const _USER_NAME = {!! json_encode(auth()->user()->name) !!};
     const _ALL_TAGS  = {!! json_encode($allTags->map(fn($t) => ['id'=>$t->id,'name'=>$t->name,'color'=>$t->color]), JSON_HEX_TAG) !!};
-    const _ALL_USERS = {!! json_encode($allUsers->map(fn($u) => ['id'=>$u->id,'name'=>$u->name,'email'=>$u->email,'department'=>$u->department,'job_title'=>$u->job_title,'avatar_color'=>$u->avatar_color]), JSON_HEX_TAG) !!};
+    const _ALL_USERS = {!! json_encode($allUsers->map(fn($u) => ['id'=>$u->id,'name'=>$u->name,'email'=>$u->email,'department'=>$u->department,'job_title'=>$u->job_title,'avatar_color'=>$u->avatar_color,'avatar_url'=>$u->avatarUrl()]), JSON_HEX_TAG) !!};
 
     let _selectedTagIds  = {!! json_encode($issue->tags->pluck('id')->values()) !!};
     let _selectedUserIds = {!! json_encode($issue->assignees->pluck('id')->values()) !!};
@@ -280,6 +280,17 @@
 
     // ─── Assignees ─────────────────────────────────────────────────────────────
 
+    function userAvatar(u, size) {
+        const cls = `${size} rounded-full shrink-0 ring-2 ring-zinc-900 object-cover`;
+        if (u.avatar_url) {
+            return `<img src="${escHtml(u.avatar_url)}" alt="${escHtml(u.name)}" class="${cls}">`;
+        }
+        const color    = u.avatar_color || '#10b981';
+        const initials = u.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        return `<span class="${size} rounded-full text-xs font-bold flex items-center justify-center uppercase shrink-0 ring-2 ring-zinc-900"
+                      style="background-color:${color}22;color:${color}">${initials}</span>`;
+    }
+
     function renderAssigneeList() {
         const el       = document.getElementById('assignee-list');
         const selected = _ALL_USERS.filter(u => _selectedUserIds.includes(u.id));
@@ -287,35 +298,27 @@
             el.innerHTML = '<span class="text-xs text-zinc-600 italic">Nobody assigned</span>';
             return;
         }
-        el.innerHTML = selected.map(u => {
-            const color    = u.avatar_color || '#10b981';
-            const initials = u.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
-            return `<a href="/team/${u.id}" class="flex items-center gap-2.5 group">
-                <span class="h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center uppercase shrink-0 ring-2 ring-zinc-900"
-                      style="background-color:${color}22;color:${color}">${initials}</span>
+        el.innerHTML = selected.map(u => `
+            <a href="/team/${u.id}" class="flex items-center gap-2.5 group">
+                ${userAvatar(u, 'h-7 w-7')}
                 <div class="min-w-0">
                     <p class="text-sm text-zinc-200 truncate group-hover:text-emerald-400 transition-colors">${escHtml(u.name)}</p>
                     <p class="text-xs text-zinc-500 truncate">${escHtml(u.job_title || u.department || '')}</p>
                 </div>
-            </a>`;
-        }).join('');
+            </a>`).join('');
     }
 
     function openAssigneeModal() {
-        document.getElementById('assignee-modal-list').innerHTML = _ALL_USERS.map(u => {
-            const color    = u.avatar_color || '#10b981';
-            const initials = u.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
-            return `<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-zinc-800 cursor-pointer">
+        document.getElementById('assignee-modal-list').innerHTML = _ALL_USERS.map(u => `
+            <label class="flex items-center gap-3 p-2 rounded-lg hover:bg-zinc-800 cursor-pointer">
                 <input type="checkbox" data-id="${u.id}" ${_selectedUserIds.includes(u.id) ? 'checked' : ''}
                        class="h-4 w-4 rounded border-zinc-600 bg-zinc-800 accent-emerald-500">
-                <span class="h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center uppercase shrink-0"
-                      style="background-color:${color}22;color:${color}">${initials}</span>
+                ${userAvatar(u, 'h-7 w-7')}
                 <div class="flex-1 min-w-0">
                     <p class="text-sm text-zinc-200 truncate">${escHtml(u.name)}</p>
                     <p class="text-xs text-zinc-500 truncate">${escHtml(u.department || '')}</p>
                 </div>
-            </label>`;
-        }).join('');
+            </label>`).join('');
         document.getElementById('assignee-modal').style.display = 'flex';
     }
 

@@ -13,12 +13,28 @@
         {{-- Profile card --}}
         <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-6">
             <div class="flex items-start gap-5">
-                <div class="h-16 w-16 rounded-2xl text-xl font-bold flex items-center justify-center uppercase shrink-0"
-                     style="background-color:{{ $user->avatar_color ?? '#10b981' }}20;color:{{ $user->avatar_color ?? '#10b981' }}">
-                    {{ $user->initials() }}
-                </div>
+                @if ($user->avatarUrl())
+                    <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}"
+                         class="h-16 w-16 rounded-2xl object-cover ring-2 ring-zinc-700 shrink-0">
+                @else
+                    <div class="h-16 w-16 rounded-2xl text-xl font-bold flex items-center justify-center uppercase shrink-0"
+                         style="background-color:{{ $user->avatar_color ?? '#10b981' }}20;color:{{ $user->avatar_color ?? '#10b981' }}">
+                        {{ $user->initials() }}
+                    </div>
+                @endif
                 <div class="flex-1 min-w-0">
-                    <h1 class="text-2xl font-bold text-zinc-100">{{ $user->name }}</h1>
+                    <div class="flex items-start justify-between gap-3">
+                        <h1 class="text-2xl font-bold text-zinc-100">{{ $user->name }}</h1>
+                        @if (auth()->id() === $user->id)
+                            <a href="{{ route('profile.edit') }}"
+                               class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:border-zinc-600 transition-colors">
+                                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+                                </svg>
+                                Edit profile
+                            </a>
+                        @endif
+                    </div>
                     @if ($user->job_title)
                         <p class="text-sm text-zinc-400 mt-0.5">{{ $user->job_title }}</p>
                     @endif

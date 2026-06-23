@@ -21,10 +21,15 @@
                            class="group bg-zinc-900 rounded-xl border border-zinc-800 p-5 hover:border-zinc-700 hover:bg-zinc-800/60 transition-all flex items-start gap-4">
 
                             {{-- Avatar --}}
-                            <div class="h-11 w-11 rounded-xl text-base font-bold flex items-center justify-center uppercase shrink-0"
-                                 style="background-color:{{ $user->avatar_color ?? '#10b981' }}20;color:{{ $user->avatar_color ?? '#10b981' }}">
-                                {{ $user->initials() }}
-                            </div>
+                            @if ($user->avatarUrl())
+                                <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}"
+                                     class="h-11 w-11 rounded-xl object-cover ring-1 ring-zinc-700 shrink-0">
+                            @else
+                                <div class="h-11 w-11 rounded-xl text-base font-bold flex items-center justify-center uppercase shrink-0"
+                                     style="background-color:{{ $user->avatar_color ?? '#10b981' }}20;color:{{ $user->avatar_color ?? '#10b981' }}">
+                                    {{ $user->initials() }}
+                                </div>
+                            @endif
 
                             {{-- Info --}}
                             <div class="flex-1 min-w-0">

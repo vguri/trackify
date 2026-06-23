@@ -179,10 +179,15 @@
                                 <div class="flex -space-x-1.5">
                                     @foreach ($issue->assignees->take(3) as $user)
                                         <div class="relative group/avatar" onclick="event.preventDefault()">
-                                            <span class="h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center ring-2 ring-zinc-900 uppercase select-none cursor-default"
-                                                  style="background-color:{{ $user->avatar_color ?? '#10b981' }}22;color:{{ $user->avatar_color ?? '#10b981' }}">
-                                                {{ substr($user->name, 0, 1) }}
-                                            </span>
+                                            @if ($user->avatarUrl())
+                                                <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}"
+                                                     class="h-6 w-6 rounded-full object-cover ring-2 ring-zinc-900 cursor-default">
+                                            @else
+                                                <span class="h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center ring-2 ring-zinc-900 uppercase select-none cursor-default"
+                                                      style="background-color:{{ $user->avatar_color ?? '#10b981' }}22;color:{{ $user->avatar_color ?? '#10b981' }}">
+                                                    {{ substr($user->name, 0, 1) }}
+                                                </span>
+                                            @endif
                                             <div class="absolute bottom-full right-0 mb-2 hidden group-hover/avatar:block z-10 pointer-events-none">
                                                 <div class="bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1.5 shadow-lg whitespace-nowrap">
                                                     <p class="text-xs font-semibold text-zinc-100">{{ $user->name }}</p>

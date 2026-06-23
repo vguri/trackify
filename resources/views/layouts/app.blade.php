@@ -37,12 +37,19 @@
 
             <div class="flex items-center gap-2">
                 {{-- Desktop user info + sign out --}}
-                <div class="hidden sm:flex items-center gap-2">
-                    <span class="h-7 w-7 rounded-full bg-emerald-900 text-emerald-400 text-xs font-semibold flex items-center justify-center uppercase select-none">
-                        {{ substr(auth()->user()->name, 0, 1) }}
-                    </span>
-                    <span class="text-sm text-zinc-400 font-medium">{{ auth()->user()->name }}</span>
-                </div>
+                <a href="{{ route('profile.edit') }}"
+                   class="hidden sm:flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-zinc-800 transition-colors group">
+                    @if (auth()->user()->avatarUrl())
+                        <img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}"
+                             class="h-7 w-7 rounded-full object-cover ring-1 ring-zinc-700">
+                    @else
+                        <span class="h-7 w-7 rounded-full text-xs font-semibold flex items-center justify-center uppercase select-none"
+                              style="background-color:{{ auth()->user()->avatar_color ?? '#10b981' }}20;color:{{ auth()->user()->avatar_color ?? '#10b981' }}">
+                            {{ auth()->user()->initials() }}
+                        </span>
+                    @endif
+                    <span class="text-sm text-zinc-400 font-medium group-hover:text-zinc-100 transition-colors">{{ auth()->user()->name }}</span>
+                </a>
                 <form method="POST" action="{{ route('logout') }}" class="hidden sm:block">
                     @csrf
                     <button type="submit"
@@ -92,12 +99,18 @@
                     Team
                 </a>
                 <div class="border-t border-zinc-800 pt-2 mt-2 flex items-center justify-between">
-                    <div class="flex items-center gap-2 px-3">
-                        <span class="h-7 w-7 rounded-full bg-emerald-900 text-emerald-400 text-xs font-semibold flex items-center justify-center uppercase select-none">
-                            {{ substr(auth()->user()->name, 0, 1) }}
-                        </span>
+                    <a href="{{ route('profile.edit') }}" class="flex items-center gap-2 px-3 py-1 rounded-lg hover:bg-zinc-800 transition-colors">
+                        @if (auth()->user()->avatarUrl())
+                            <img src="{{ auth()->user()->avatarUrl() }}" alt="{{ auth()->user()->name }}"
+                                 class="h-7 w-7 rounded-full object-cover ring-1 ring-zinc-700">
+                        @else
+                            <span class="h-7 w-7 rounded-full text-xs font-semibold flex items-center justify-center uppercase select-none"
+                                  style="background-color:{{ auth()->user()->avatar_color ?? '#10b981' }}20;color:{{ auth()->user()->avatar_color ?? '#10b981' }}">
+                                {{ auth()->user()->initials() }}
+                            </span>
+                        @endif
                         <span class="text-sm text-zinc-300">{{ auth()->user()->name }}</span>
-                    </div>
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="px-3 py-1.5 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors mr-1">
