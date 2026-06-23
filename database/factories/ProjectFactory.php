@@ -45,15 +45,18 @@ class ProjectFactory extends Factory
 
     public function definition(): array
     {
-        $name = $this->faker->unique()->randomElement(self::$names);
-        $desc = $this->faker->randomElement(self::$descriptions);
+        $name      = $this->faker->unique()->randomElement(self::$names);
+        $desc      = $this->faker->randomElement(self::$descriptions);
+        $createdAt = $this->faker->dateTimeBetween('-6 months', '-2 weeks');
 
         return [
             'user_id'     => User::factory(),
             'name'        => $name,
             'description' => $desc,
-            'start_date'  => $this->faker->dateTimeBetween('-3 months', 'now'),
+            'start_date'  => $this->faker->dateTimeBetween('-5 months', '-1 month'),
             'deadline'    => $this->faker->dateTimeBetween('now', '+6 months'),
+            'created_at'  => $createdAt,
+            'updated_at'  => $createdAt,
         ];
     }
 }

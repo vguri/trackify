@@ -12,8 +12,8 @@
                         <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}"
                              class="h-20 w-20 rounded-2xl object-cover ring-2 ring-zinc-700">
                     @else
-                        <div class="h-20 w-20 rounded-2xl text-2xl font-bold flex items-center justify-center uppercase select-none"
-                             style="background-color:{{ $user->avatar_color ?? '#10b981' }}20;color:{{ $user->avatar_color ?? '#10b981' }}">
+                        <div class="h-20 w-20 rounded-full text-2xl font-bold flex items-center justify-center uppercase select-none ring-2 ring-zinc-700"
+                             style="background-color:{{ $user->avatar_color ?? '#10b981' }}22;color:{{ $user->avatar_color ?? '#10b981' }}">
                             {{ $user->initials() }}
                         </div>
                     @endif
@@ -146,17 +146,17 @@
                         @error('job_title')<p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>@enderror
                     </div>
 
-                    {{-- Avatar colour (used when no photo) --}}
+                    {{-- Avatar color (used when no photo) --}}
                     <div>
                         <label for="avatar_color" class="block text-sm font-medium text-zinc-400 mb-1.5">
-                            Avatar colour
+                            Avatar color
                             <span class="font-normal text-zinc-600 ml-1">— shown when no photo is set</span>
                         </label>
                         <div class="flex items-center gap-3">
                             <input id="avatar_color" name="avatar_color" type="color"
                                    value="{{ old('avatar_color', $user->avatar_color ?? '#10b981') }}"
                                    class="h-9 w-14 rounded-lg border border-zinc-700 bg-zinc-800 cursor-pointer p-0.5">
-                            <span class="text-xs text-zinc-500">Pick a colour for your initials badge</span>
+                            <span class="text-xs text-zinc-500">Pick a color for your initials badge</span>
                         </div>
                         @error('avatar_color')<p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>@enderror
                     </div>
