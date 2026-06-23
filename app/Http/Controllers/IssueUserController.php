@@ -10,6 +10,8 @@ class IssueUserController extends Controller
 {
     public function update(Request $request, Project $project, Issue $issue)
     {
+        $this->authorize('update', $project);
+
         $request->validate([
             'user_ids'   => ['array'],
             'user_ids.*' => ['integer', 'exists:users,id'],

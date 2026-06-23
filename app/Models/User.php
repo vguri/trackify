@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password'];
+    protected $fillable = ['name', 'email', 'password', 'department', 'job_title', 'avatar_color'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -20,8 +20,17 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
         ];
+    }
+
+    public function initials(): string
+    {
+        $parts = explode(' ', trim($this->name));
+        if (count($parts) >= 2) {
+            return strtoupper($parts[0][0] . $parts[count($parts) - 1][0]);
+        }
+        return strtoupper(substr($this->name, 0, 2));
     }
 
     public function projects(): HasMany
