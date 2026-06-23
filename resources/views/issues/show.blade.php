@@ -425,17 +425,19 @@
                 body: JSON.stringify({ author_name: _USER_NAME, body: bodyEl.value }),
             });
 
-            if (res.status === 422) {
-                const data = await res.json();
-                if (data.errors?.body) {
-                    errBody.textContent = data.errors.body[0];
-                    errBody.classList.remove('hidden');
-                    bodyEl.classList.add('border-red-500');
-                }
+            if (!res.ok) {
+                let msg = 'Could not post comment. Please try again.';
+                try {
+                    const err = await res.json();
+                    if (err.errors?.body)        msg = err.errors.body[0];
+                    else if (err.errors?.author_name) msg = err.errors.author_name[0];
+                    else if (err.message)        msg = err.message;
+                } catch (_) {}
+                errBody.textContent = msg;
+                errBody.classList.remove('hidden');
+                bodyEl.classList.add('border-red-500');
                 return;
             }
-
-            if (!res.ok) { console.error('HTTP', res.status); return; }
 
             const data = await res.json();
             const list = document.getElementById('comment-list');
@@ -445,7 +447,8 @@
             updateCommentCount();
             bodyEl.value = '';
         } catch (e) {
-            console.error(e);
+            errBody.textContent = 'Could not post comment. Please try again.';
+            errBody.classList.remove('hidden');
         } finally {
             submitBtn.disabled = false; submitBtn.textContent = 'Post comment';
         }
