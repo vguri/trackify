@@ -106,14 +106,17 @@ Open [http://localhost:8000](http://localhost:8000) in your browser.
 
 ## Demo accounts
 
-After running the seeder, two accounts are ready to go:
+After running the seeder, five accounts are ready to go. All use the same password.
 
-| Name | Email | Password |
-|---|---|---|
-| Alice Johnson | alice@trackify.test | password |
-| Bob Martinez | bob@trackify.test | password |
+| Name | Email | Password | Department |
+|---|---|---|---|
+| Alice Johnson | alice@trackify.test | password | Engineering |
+| Bob Martinez | bob@trackify.test | password | Engineering |
+| Clara Owen | clara@trackify.test | password | Product |
+| David Kim | david@trackify.test | password | Design |
+| Eva Rossi | eva@trackify.test | password | QA |
 
-Alice owns three projects, Bob owns two. Both have issues with tags, comments, and team members attached.
+Alice and Bob own projects. All five appear as assignable team members across issues.
 
 ---
 
