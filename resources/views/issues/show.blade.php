@@ -126,10 +126,17 @@
                             </a>
                         </dd>
                     </div>
-                    @if ($issue->due_date)
+                    @if ($issue->status === 'closed')
+                        <div class="flex items-center justify-between">
+                            <dt class="text-xs text-zinc-500">Closed on</dt>
+                            <dd class="text-xs text-emerald-500">
+                                {{ ($issue->closed_at ?? $issue->updated_at)->format('M j, Y') }}
+                            </dd>
+                        </div>
+                    @elseif ($issue->due_date)
                         <div class="flex items-center justify-between">
                             <dt class="text-xs text-zinc-500">Due date</dt>
-                            <dd class="text-xs {{ $issue->due_date->isPast() && $issue->status !== 'closed' ? 'text-red-400 font-medium' : 'text-zinc-300' }}">
+                            <dd class="text-xs {{ $issue->due_date->isPast() ? 'text-red-400 font-medium' : 'text-zinc-300' }}">
                                 {{ $issue->due_date->format('M j, Y') }}
                             </dd>
                         </div>

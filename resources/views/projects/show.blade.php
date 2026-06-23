@@ -156,8 +156,11 @@
                                         {{ $tag->name }}
                                     </span>
                                 @endforeach
-                                @if ($issue->due_date)
-                                    <span class="text-xs {{ $issue->due_date->isPast() && $issue->status !== 'closed' ? 'text-red-400' : 'text-zinc-500' }}">
+                                @if ($issue->status === 'closed')
+                                    <span class="text-xs text-emerald-600">Completed</span>
+                                    <span class="text-zinc-700">&middot;</span>
+                                @elseif ($issue->due_date)
+                                    <span class="text-xs {{ $issue->due_date->isPast() ? 'text-red-400' : 'text-zinc-500' }}">
                                         Due {{ $issue->due_date->format('M j') }}
                                     </span>
                                     <span class="text-zinc-700">&middot;</span>

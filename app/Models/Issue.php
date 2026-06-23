@@ -22,8 +22,18 @@ class Issue extends Model
     ];
 
     protected $casts = [
-        'due_date' => 'date',
+        'due_date'  => 'date',
+        'closed_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Issue $issue) {
+            if ($issue->isDirty('status')) {
+                $issue->closed_at = $issue->status === 'closed' ? now() : null;
+            }
+        });
+    }
 
     public function project(): BelongsTo
     {
