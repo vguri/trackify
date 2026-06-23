@@ -232,8 +232,6 @@
         return { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': _CSRF, 'Accept': 'application/json' };
     }
 
-    // ─── Tags ──────────────────────────────────────────────────────────────────
-
     function renderTagList() {
         const el = document.getElementById('tag-list');
         if (_selectedTagIds.length === 0) {
@@ -277,8 +275,6 @@
         } catch (e) { console.error(e); }
         finally { btn.disabled = false; btn.textContent = 'Save'; }
     }
-
-    // ─── Assignees ─────────────────────────────────────────────────────────────
 
     function userAvatar(u, size) {
         const cls = `${size} rounded-full shrink-0 ring-2 ring-zinc-900 object-cover`;
@@ -345,8 +341,6 @@
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') { closeTagModal(); closeAssigneeModal(); }
     });
-
-    // ─── Comments ──────────────────────────────────────────────────────────────
 
     let _nextPage        = null;
     let _totalComments   = 0;
@@ -457,7 +451,6 @@
         }
     });
 
-    // Init
     renderTagList();
     renderAssigneeList();
     loadComments(`${_BASE}/projects/${_PID}/issues/${_IID}/comments`);

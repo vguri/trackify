@@ -31,7 +31,6 @@ Route::middleware(['auth'])->group(function () {
     // Projects
     Route::resource('projects', ProjectController::class);
 
-    // Issues nested under projects (standard Laravel nested resource)
     Route::resource('projects.issues', IssueController::class)->except(['index']);
 
     // AJAX routes — scoped under a project/issue pair
