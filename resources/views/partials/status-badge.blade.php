@@ -1,17 +1,11 @@
 @php
-    $map = [
-        'open'        => 'bg-sky-50 text-sky-700 ring-sky-200',
-        'in_progress' => 'bg-amber-50 text-amber-700 ring-amber-200',
-        'closed'      => 'bg-zinc-100 text-zinc-500 ring-zinc-200',
-    ];
-    $labels = [
-        'open'        => 'Open',
-        'in_progress' => 'In progress',
-        'closed'      => 'Closed',
-    ];
-    $classes = $map[$status] ?? 'bg-zinc-100 text-zinc-600 ring-zinc-200';
-    $label   = $labels[$status] ?? $status;
+$map = [
+    'open'        => ['dot' => 'bg-emerald-400', 'bg' => 'bg-emerald-500/10', 'text' => 'text-emerald-400', 'label' => 'OPEN'],
+    'in_progress' => ['dot' => 'bg-blue-400',    'bg' => 'bg-blue-500/10',    'text' => 'text-blue-400',    'label' => 'In progress'],
+    'closed'      => ['dot' => 'bg-slate-500',   'bg' => 'bg-slate-500/10',   'text' => 'text-slate-400',   'label' => 'CLOSED'],
+];
+$s = $map[$status] ?? $map['open'];
 @endphp
-<span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset {{ $classes }}">
-    {{ $label }}
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium {{ $s['bg'] }} {{ $s['text'] }}">
+    <span class="h-1.5 w-1.5 rounded-full {{ $s['dot'] }}"></span>{{ $s['label'] }}
 </span>
