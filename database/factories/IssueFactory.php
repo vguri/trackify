@@ -70,13 +70,22 @@ class IssueFactory extends Factory
 
     public function definition(): array
     {
+        $status    = $this->faker->randomElement(['open', 'in_progress', 'closed']);
+        $createdAt = $this->faker->dateTimeBetween('-5 months', '-3 weeks');
+        $closedAt  = $status === 'closed'
+            ? $this->faker->dateTimeBetween($createdAt, '-1 day')
+            : null;
+
         return [
             'project_id'  => Project::factory(),
             'title'       => $this->faker->unique()->randomElement(self::$titles),
             'description' => $this->faker->randomElement(self::$descriptions),
-            'status'      => $this->faker->randomElement(['open', 'in_progress', 'closed']),
+            'status'      => $status,
             'priority'    => $this->faker->randomElement(['low', 'medium', 'high']),
             'due_date'    => $this->faker->optional(0.7)->dateTimeBetween('now', '+3 months'),
+            'closed_at'   => $closedAt,
+            'created_at'  => $createdAt,
+            'updated_at'  => $closedAt ?? $this->faker->dateTimeBetween($createdAt, 'now'),
         ];
     }
 }

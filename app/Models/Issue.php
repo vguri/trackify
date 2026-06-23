@@ -30,7 +30,11 @@ class Issue extends Model
     {
         static::saving(function (Issue $issue) {
             if ($issue->isDirty('status')) {
-                $issue->closed_at = $issue->status === 'closed' ? now() : null;
+                if ($issue->status === 'closed' && is_null($issue->closed_at)) {
+                    $issue->closed_at = now();
+                } elseif ($issue->status !== 'closed') {
+                    $issue->closed_at = null;
+                }
             }
         });
     }
