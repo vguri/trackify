@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Issue;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CommentFactory extends Factory
@@ -34,7 +35,7 @@ class CommentFactory extends Factory
     {
         return [
             'issue_id'    => Issue::factory(),
-            'author_name' => $this->faker->name(),
+            'author_name' => User::inRandomOrder()->value('name') ?? $this->faker->name(),
             'body'        => $this->faker->randomElement(self::$bodies),
         ];
     }
