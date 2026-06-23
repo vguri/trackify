@@ -15,11 +15,15 @@ class StoreIssueRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'       => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'status'      => ['required', Rule::in(['open', 'in_progress', 'closed'])],
-            'priority'    => ['required', Rule::in(['low', 'medium', 'high'])],
-            'due_date'    => ['nullable', 'date'],
+            'title'          => ['required', 'string', 'max:255'],
+            'description'    => ['nullable', 'string'],
+            'status'         => ['required', Rule::in(['open', 'in_progress', 'closed'])],
+            'priority'       => ['required', Rule::in(['low', 'medium', 'high'])],
+            'due_date'       => ['nullable', 'date'],
+            'tag_ids'        => ['nullable', 'array'],
+            'tag_ids.*'      => ['integer', 'exists:tags,id'],
+            'assignee_ids'   => ['nullable', 'array'],
+            'assignee_ids.*' => ['integer', 'exists:users,id'],
         ];
     }
 }
