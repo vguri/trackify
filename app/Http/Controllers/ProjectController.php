@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
-use App\Models\Issue;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
@@ -35,7 +34,7 @@ class ProjectController extends Controller
 
     public function show(Request $request, Project $project)
     {
-        $query = $project->issues()->with(['tags', 'assignees']);
+        $query = $project->issues()->with(['tags', 'assignees'])->withCount('comments');
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -59,7 +58,11 @@ class ProjectController extends Controller
 
         $allTags = \App\Models\Tag::orderBy('name')->get();
 
-        return view('projects.show', compact('project', 'issues', 'allTags'));
+        $teamMembers = \App\Models\User::whereHas('assignedIssues', function ($q) use ($project) {
+            $q->where('project_id', $project->id);
+        })->orderBy('name')->get();
+
+        return view('projects.show', compact('project', 'issues', 'allTags', 'teamMembers'));
     }
 
     public function edit(Project $project)
